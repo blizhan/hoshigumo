@@ -1,0 +1,28 @@
+[project]
+name = "hoshigumo"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "sam-2",
+    "gunicorn==20.1.0",
+    "rq>=1.16.2",
+    "label-studio-ml",
+    "ipykernel>=6.30.1",
+    "dotenv>=0.9.9",
+    "matplotlib>=3.10.6",
+]
+
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true
+
+[tool.uv.sources]
+sam-2 = { git = "ssh://git@github.com/facebookresearch/segment-anything-2.git" }
+label-studio-ml = { git = "https://github.com/HumanSignal/label-studio-ml-backend.git" }
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4.2",
+]
